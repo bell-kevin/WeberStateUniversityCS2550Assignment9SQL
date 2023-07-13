@@ -173,6 +173,20 @@ ORDER BY
     p.firstname;
 
 --7 close but not quite right
+--SELECT
+--    l.building           AS build,
+--    COUNT(sec.sectionid) AS numberofsections
+--FROM
+--         location l
+--    INNER JOIN sections sec ON l.locationid = sec.locationid
+--    INNER JOIN courses  c ON sec.courseid = c.courseid
+--                            AND c.subjectcode IN ( 'CS', 'NET', 'WEB', 'MATH', 'ENGL',
+--                                                   'HIST', 'ZOOL', 'ART', 'COMM', 'HIST',
+--                                                   'BSAD' )
+--GROUP BY
+--    l.building
+--ORDER BY
+--    l.building;
 SELECT
     l.building           AS build,
     COUNT(sec.sectionid) AS numberofsections
