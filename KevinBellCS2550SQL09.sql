@@ -86,3 +86,25 @@ ORDER BY
     firstname;
 
 --4
+SELECT
+    l.locationid,
+    l.building                    AS build,
+    l.room                        AS room,
+    COUNT(DISTINCT sec.sectionid) AS numsections,
+    COUNT(r.studentid)            AS numstudents
+FROM
+         location l
+    INNER JOIN sections     sec ON l.locationid = sec.locationid
+    INNER JOIN courses      c ON sec.courseid = c.courseid
+    INNER JOIN registration r ON sec.sectionid = r.sectionid
+WHERE
+        c.subjectcode = 'CS'
+    AND l.building != 'OL'
+GROUP BY
+    l.locationid,
+    l.building,
+    l.room
+ORDER BY
+    l.locationid;
+
+--5
