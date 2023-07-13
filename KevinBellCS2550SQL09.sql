@@ -108,3 +108,36 @@ ORDER BY
     l.locationid;
 
 --5
+SELECT
+    building,
+    round(avgbuildingcapacity, 2) AS avgbuildingcapacity
+FROM
+    (
+        SELECT
+            l.building,
+            AVG(sec.capacity) AS avgbuildingcapacity
+        FROM
+                 location l
+            JOIN sections sec ON l.locationid = sec.locationid
+        GROUP BY
+            l.building
+    )
+UNION ALL
+SELECT
+    'Average Section Capacity is:',
+    round(AVG(avgbuildingcapacity),
+          2)
+FROM
+    (
+        SELECT
+            AVG(sec.capacity) AS avgbuildingcapacity
+        FROM
+                 location l
+            JOIN sections sec ON l.locationid = sec.locationid
+        GROUP BY
+            l.building
+    )
+ORDER BY
+    building DESC;
+
+--6
