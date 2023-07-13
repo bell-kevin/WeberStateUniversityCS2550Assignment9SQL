@@ -140,4 +140,31 @@ FROM
 ORDER BY
     building DESC;
 
---6
+--6 close but not quite right
+SELECT
+    p.professorid,
+    p.firstname,
+    p.lastname,
+    p.city,
+    p.state              AS st,
+    COUNT(sec.sectionid) AS numsections
+FROM
+    professor p
+    LEFT JOIN sections  sec ON p.professorid = sec.professorid
+    LEFT JOIN courses   c ON sec.courseid = c.courseid
+                           AND ( c.subjectcode = 'CS'
+                                 OR c.subjectcode = 'WEB'
+                                 OR c.subjectcode = 'NET' )
+WHERE
+    p.state = 'MT'
+GROUP BY
+    p.professorid,
+    p.firstname,
+    p.lastname,
+    p.city,
+    p.state
+ORDER BY
+    p.lastname,
+    p.firstname;
+
+--7
