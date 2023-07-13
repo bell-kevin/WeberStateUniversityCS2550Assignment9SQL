@@ -38,3 +38,23 @@ ORDER BY
     l.room;
 
 --2
+SELECT DISTINCT
+    p.firstname AS proffirst,
+    p.lastname  AS proflast,
+    s.firstname AS studentfirst,
+    s.lastname  AS studentlast
+FROM
+         professor p
+    INNER JOIN sections     sec ON p.professorid = sec.professorid
+    INNER JOIN courses      c ON sec.courseid = c.courseid
+    INNER JOIN registration r ON sec.sectionid = r.sectionid
+    INNER JOIN students     s ON r.studentid = s.studentid
+WHERE
+    c.subjectcode = 'SPAN'
+ORDER BY
+    s.lastname,
+    s.firstname,
+    p.lastname,
+    p.firstname;
+
+--3
