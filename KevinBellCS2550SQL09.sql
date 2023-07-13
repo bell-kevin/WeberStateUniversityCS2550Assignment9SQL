@@ -58,3 +58,31 @@ ORDER BY
     p.firstname;
 
 --3
+SELECT
+    firstname,
+    lastname,
+    city,
+    state as st,
+    zip,
+    'Student' AS role
+FROM
+    students
+WHERE
+    lastname LIKE 'W%n'
+UNION ALL
+SELECT
+    firstname,
+    lastname,
+    city,
+    state,
+    zip,
+    'Professor' AS role
+FROM
+    professor
+WHERE
+    lastname LIKE 'W%n'
+ORDER BY
+    lastname,
+    firstname;
+
+--4
