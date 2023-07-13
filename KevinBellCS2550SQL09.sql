@@ -1,3 +1,10 @@
+--Kevin Bell
+--Dr. Robert Ball
+--Weber State University
+--Computer Science 2550
+--SQL
+--Summer 2023
+
 --1
 SELECT
     l.building,
@@ -183,4 +190,65 @@ GROUP BY
 ORDER BY
     l.building;
 
---8
+--8 i have no idea - send help
+
+--9
+SELECT
+    courses.subjectcode  AS subj,
+    courses.coursenumber AS cours,
+    COUNT(
+        CASE
+            WHEN location.building = 'OL' THEN
+                1
+        END
+    )                    AS onlinesections,
+    COUNT(
+        CASE
+            WHEN location.building != 'OL' THEN
+                1
+        END
+    )                    AS f2fsections
+FROM
+         courses
+    JOIN sections ON courses.courseid = sections.courseid
+    JOIN location ON sections.locationid = location.locationid
+WHERE
+    courses.subjectcode IN ( 'CS', 'NET', 'WEB' )
+GROUP BY
+    courses.subjectcode,
+    courses.coursenumber
+HAVING COUNT(
+        CASE
+            WHEN location.building = 'OL' THEN
+                1
+        END
+    ) >= 1
+       AND COUNT(
+    CASE
+        WHEN location.building != 'OL' THEN
+            1
+    END
+) >= 1
+ORDER BY
+    courses.subjectcode,
+    courses.coursenumber;
+
+--10
+SELECT
+    students.studentid            AS studentid,
+    students.firstname            AS firstname,
+    students.lastname             AS lastname,
+    COUNT(registration.sectionid) AS numsections
+FROM
+    students
+    LEFT JOIN registration ON students.studentid = registration.studentid
+WHERE
+        students.city = 'Nampa'
+    AND students.state = 'ID'
+GROUP BY
+    students.studentid,
+    students.firstname,
+    students.lastname
+ORDER BY
+    students.lastname,
+    students.firstname;
