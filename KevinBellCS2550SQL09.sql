@@ -194,23 +194,22 @@ GROUP BY
 ORDER BY
     l.building;
 
---8 close but not quite right
+--8
 SELECT
-    students.zip,
-    students.city,
-    COUNT(sections.sectionid) AS numsections
+    s.zip                         AS zip,
+    'Salt Lake City'              AS city,
+    COUNT(DISTINCT sec.sectionid) AS numsections
 FROM
-    students
-    LEFT JOIN registration ON students.studentid = registration.studentid
-    LEFT JOIN sections ON registration.sectionid = sections.sectionid
+    students     s
+    LEFT JOIN registration r ON s.studentid = r.studentid
+    LEFT JOIN sections     sec ON r.sectionid = sec.sectionid
+    LEFT JOIN professor    prof ON sec.professorid = prof.professorid
 WHERE
-        students.city = 'Salt Lake City'
-    AND students.state = 'UT'
+    s.city = 'Salt Lake City'
 GROUP BY
-    students.zip,
-    students.city
+    s.zip
 ORDER BY
-    students.zip;
+    s.zip ASC;
 
 --9
 SELECT
