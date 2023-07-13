@@ -190,7 +190,23 @@ GROUP BY
 ORDER BY
     l.building;
 
---8 i have no idea - send help
+--8 close but not quite right
+SELECT
+    students.zip,
+    students.city,
+    COUNT(sections.sectionid) AS numsections
+FROM
+    students
+    LEFT JOIN registration ON students.studentid = registration.studentid
+    LEFT JOIN sections ON registration.sectionid = sections.sectionid
+WHERE
+        students.city = 'Salt Lake City'
+    AND students.state = 'UT'
+GROUP BY
+    students.zip,
+    students.city
+ORDER BY
+    students.zip;
 
 --9
 SELECT
