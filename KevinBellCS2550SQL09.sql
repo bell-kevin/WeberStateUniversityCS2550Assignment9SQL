@@ -148,6 +148,51 @@ ORDER BY
     building DESC;
 
 --6 close but not quite right
+---- Check the number of professors in Montana
+--SELECT COUNT(*) FROM PROFESSOR WHERE STATE = 'MT';
+
+---- Check the number of sections taught by professors in Montana
+--SELECT COUNT(*) FROM SECTIONS s JOIN PROFESSOR p ON s.PROFESSORID = p.PROFESSORID WHERE p.STATE = 'MT';
+
+---- Check the number of CS, WEB or NET courses
+--SELECT COUNT(*) FROM COURSES WHERE SUBJECTCODE IN ('CS', 'WEB', 'NET');
+
+---- Check the number of sections taught by professors in Montana for CS, WEB or NET courses
+--SELECT COUNT(*)
+--FROM SECTIONS s
+--JOIN PROFESSOR p
+--ON s.PROFESSORID = p.PROFESSORID
+--JOIN COURSES c
+--ON s.COURSEID = c.COURSEID
+--WHERE c.SUBJECTCODE IN ('CS', 'WEB', 'NET')
+--AND p.STATE = 'MT';
+
+--SELECT
+--    p.professorid,
+--    p.firstname,
+--    p.lastname,
+--    p.city,
+--    p.state,
+--    COUNT(*) as hello
+--FROM
+--    professor p
+--     JOIN sections  s ON p.professorid = s.professorid
+--     JOIN courses   c ON s.courseid = c.courseid
+--                           
+--WHERE
+--c.subjectcode IN ( 'CS', 'WEB', 'NET' ) AND
+--    p.state = 'MT'
+--GROUP BY
+--    p.professorid,
+--    p.firstname,
+--    p.lastname,
+--    p.city,
+--    p.state
+--ORDER BY
+--    p.lastname,
+--    p.firstname;
+
+
 SELECT
     p.professorid,
     p.firstname,
