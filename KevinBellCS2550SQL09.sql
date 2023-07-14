@@ -12,7 +12,7 @@ SELECT
     COUNT(*) AS numsections
 FROM
          sections s
-    JOIN location l ON s.locationid = l.locationid
+    JOIN location l ON s.locationid = l.locationid -- JOIN means INNER JOIN. JOIN == INNER JOIN
     JOIN courses  c ON s.courseid = c.courseid
 WHERE
         c.subjectcode = 'WEB'
